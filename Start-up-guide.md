@@ -17,7 +17,7 @@ The Arduino IDE is an open source software that allows the user to easily progra
 Check this very well written guide by the official Arduino website: [Getting Started with Arduino on Windows](http://arduino.cc/en/guide/windows). As of Arduino IDE 1.6.0 the board drivers for Windows and Mac come signed, so the installation should be even more seamless.
 
 ### Macintosh
-Check this very well written guide by the official Arduino website: [Getting Started with Arduino on Mac OS X](http://arduino.cc/en/Guide/MacOSX). As of Arduino IDE 1.6.0 the board drivers for Windows and Mac come signed, so the installation should be even more seamless.
+Download the latest build from the [official Downloads page](http://arduino.cc/en/Main/Software). It should work out of the box. Otherwise, you can always follow the official guide: [Getting Started with Arduino on Mac OS X](http://arduino.cc/en/Guide/MacOSX). As of Arduino IDE 1.6.0 the board drivers for Windows and Mac come signed, so the installation should be even more seamless.
 
 ### Linux (Ubuntu)
 Download the latest build from the [official Downloads page](http://arduino.cc/en/Main/Software). It should work out of the box. Otherwise, you can always follow the official guide: [Install Arduino on Ubuntu Linux](http://playground.arduino.cc/Linux/Ubuntu). If Arduino IDE can run only as root, then most likely you are not added in the `dialout` group. First, check if that's really the issue, by typing `id` in the command terminal. If the `(dialout)` group is nowhere to be found, then enter the following in the command terminal `sudo usermod -a -G dialout yourUsername`, replacing your username accordingly. If you still have problems, try to follow this [guide](http://playground.arduino.cc/Linux/All).
