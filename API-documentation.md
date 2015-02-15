@@ -3,7 +3,7 @@ Here you can find the Smartcar Core API documentation that will allow you to use
 * The the **HC-SR04 & SRF05** ultra sound sensors that measures distance.
 * The **SHARP GP2Y0A02** infrared sensor  that measures distance.
 
-Moreover, when using the Arduino IDE, the available API components will be color-coded after being typed, which should help you acclimatize yourself and review code faster.
+You can use as many infra red and ultra sound sensors your development platform allows. They should all be running independently from each other. Moreover, when using the Arduino IDE, the available API components will be color-coded after being typed, which should help you acclimatize yourself and review code faster.
 
 ## Contents
 * [Dependencies](#dependencies)
@@ -22,52 +22,54 @@ In order to start using the Smartcar Sensors library in your Arduino sketch, you
 
     #include <Smartcar_sensors.h>
 
-The above lines are strongly suggested to be written **every** time, if you want to use the Smartcar sensor library.
+The above lines are strongly suggested to be written **every** time, if you want to use the Smartcar Sensors library.
 
 ## API components
-### Smartcar()
-The constructor of a Smartcar instance. You have to _instantiate_ a Smartcar in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
+### Sonar()
+The constructor of a Sonar instance, representing programmatically an ultra sound sensor that measures distance . You have to _instantiate_ a Sonar in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
 
 **Example**
 
-    #include <AFMotor.h>
-    #include <Smartcar.h>
-    #include <Wire.h>
+    #include <Smartcar_sensors.h>
     
-    Smartcar simeon;
+    Sonar rearSonar;
     
     void setup(){
-        simeon.begin();
     /* put your setup code here to run once */
     }
     void loop(){
     /* your main loop code here to run repeatedly */
     }
 
-### void begin()
-Always use this function **first** in the `void setup()` in order to initialize the car. This function initializes the motors and the gyroscope (I2C), therefore is crucial to the total functionality of the Smartcar.
+### void attach(int triggerPin, int echoPin)
+Always use this function **first** in the `void setup()` in order to initialize the Sonar and define the pins that it will be connected to, namely the echo pin and the trigger pin. Don't forget that you can attach many sensors as long as they are on different pins.
 
 **Example**
+    
+    #include <Smartcar_sensors.h>
 
+    Sonar rearSonar;
+    const int TRIG_PIN = 38; //sensor's trig pin
+    const int ECHO_PIN = 39; //sensor's echo pin
     void setup(){
-        simeon.begin();
+        rearSonar.attach(TRIG_PIN, ECHO_PIN);
     }
 
-### void goForward()
-Keep driving the Smartcar forward at the default speed. Driving forward means that all motors are spinning towards the front of the car, at the same (default in this case) speed.
+### unsigned int getDistance()
+Get the distance measured by the specific ultra sound sensor in centimeters. The maximum distance that the ultra sound sensor can reliably measure in real life conditions is set to 150 centimeters. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error.
 
 **Example**
 
-    simeon.goForward();
+    int rearDistance = rearSonar.getDistance();
 
-### void goForward(int centimeters)
+### unsigned int getMedianDistance()
 Drive the Smartcar forward at the default speed until for the specified distance. When the Smartcar has traveled the specified distance in centimeters, it will stop. The argument should be in centimeters and a positive integer. Keep in mind that the Smartcar will not actually lock the motors, halting the Smartcar immediately, but will merely stop spinning them. This means that the car might drift for a couple centimeters after "stopping".
 
 **Example**
 
     simeon.goForward(100); //drive 1 meter forward
 
-### void goBackward()
+### unsigned int getMedianDistance(int iterations)
 Keep driving the Smartcar backward at the default speed. Driving backward means that all motors are spinning towards the rear of the car, at the same (default in this case) speed.
 
 **Example**
