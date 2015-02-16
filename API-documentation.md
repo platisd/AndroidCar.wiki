@@ -192,7 +192,7 @@ Initiate a measurement by the Odometer. Call this function _every_ time you want
     }
 
 ### unsigned int getDistance()
-Get the current traveled distance, in centimeters, since the beginning of the measurement. In other words *since the _last_* `begin()`. If `begin()` has been omitted, then you will get the distance since the last `attach(int encoderPin)`, however this is not suggested for clarity reasons. If the Odometer is not attached *or* has been attached to an invalid (non-interrupt) pin, then this function will keep returning `0`. The traveled distance has been empirically determined for the Smartcar platform and is set to 4 pulses per centimeter. If you are using a different set up, please adjust the value of the constant `PULSES_PER_CENTIMETER` in [Smartcar_sensors.h](https://github.com/platisd/smartcar_sensors/blob/master/Smartcar_sensors.h)
+Get the current traveled distance, in centimeters, since the beginning of the measurement. In other words *since the _last_* `begin()`. If `begin()` has been omitted, then you will get the distance since the last `attach(int odometerPin)`, however this is not suggested for clarity reasons. If the Odometer is not attached *or* has been attached to an invalid (non-interrupt) pin, then this function will keep returning `0`. The traveled distance has been empirically determined for the Smartcar platform and is set to 4 pulses per centimeter. If you are using a different set up, please adjust the value of the constant `PULSES_PER_CENTIMETER` in [Smartcar_sensors.h](https://github.com/platisd/smartcar_sensors/blob/master/Smartcar_sensors.h)
 
 **Example**
 
@@ -213,7 +213,7 @@ Get the current traveled distance, in centimeters, since the beginning of the me
     }
 
 ### void detach()
-Use this function in order to detach an Odometer from its assigned (interrupt) pin. Call this method in order to free the odometer pin, so it's no longer used by the Odometer and can be possibly used for different purposes or different sensors. After detaching an Odometer, `getDistance()` will keep returning `0` and `begin()` will have no effect. If you want to reattach an odometer, just call the `attach(int encoderPin)` method again.
+Use this function in order to detach an Odometer from its assigned (interrupt) pin. Call this method in order to free the odometer pin, so it's no longer used by the Odometer and can be possibly used for different purposes or different sensors. After detaching an Odometer, `getDistance()` will keep returning `0` and `begin()` will have no effect. If you want to reattach an odometer, just call the `attach(int odometerPin)` method again.
 
 
 **Example**
