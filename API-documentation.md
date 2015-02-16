@@ -51,6 +51,7 @@ Always use this function **first** in the `void setup()` in order to initialize 
     Sonar rearSonar;
     const int TRIG_PIN = 38; //sensor's trig pin
     const int ECHO_PIN = 39; //sensor's echo pin
+
     void setup(){
         rearSonar.attach(TRIG_PIN, ECHO_PIN);
     }
@@ -85,6 +86,7 @@ The constructor of a Sharp_IR instance, representing programmatically an SHARP i
 
     Sharp_IR frontIR;
     const int IR_pin = A5; //use analog pin 5 to receive infra red's data
+
     void setup(){
     /* put your setup code here to run once */
     }
@@ -101,6 +103,7 @@ Always use this function **first** in the `void setup()` in order to initialize 
 
     Sharp_IR frontIR;
     const int IR_pin = A5; //set analog pin 5 to receive infra red's data
+
     void setup(){
       frontIR.attach(IR_pin); //attach infra red sensor to IR_pin
     }
