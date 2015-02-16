@@ -4,6 +4,7 @@ Here some typical cases of the library usage will be demonstrated. Feel free to 
 ## Examples
 * [Sonar](#sonar)
 * [Sharp_ir](#sharp_ir)
+* [Odometer](#odometer)
 
 ###Sonar
 In this example, we collect data from _two_ different ultra sound sensors that operate simultaneously and display the results of their measurements in centimeters, via the Serial port.
@@ -50,5 +51,34 @@ void setup() {
 void loop() {
   delay(100); //run the following every 100 ms
   Serial.println(frontIR.getDistance()); //print the distance in cm
+}
+```
+
+###Odometer
+In this example, we measure the traveled distance for the first 20 seconds, defined in the `timeOver` variable. We begin by instantiating the Odometer, which we called `encoder`. Then, in the `setup()` function we attach it to the `encoderPin` and initiate a measurement with `begin()`. Additionally, we log down when that happened using `millis()`. Next, in the `loop()` we check if `timeOver` seconds have passed since and if so, we `detach()` the `encoder`. If everything goes as planned, we will be getting as printouts the traveled distance every 200 milliseconds for the first `timeOver` seconds, until the `encoder` is detached. After that, we keep getting `0` as the traveled distance.
+
+```arduino
+#include <Smartcar_sensors.h>
+
+Odometer encoder;
+unsigned long startTime;
+unsigned int timeOver = 20000; //20 seconds
+const int encoderPin = 19; //digital pin 19 (interrupt 4 on arduino mega)
+
+
+void setup() {
+  Serial.begin(9600);
+  encoder.attach(encoderPin);
+  encoder.begin();
+  startTime = millis();
+}
+
+void loop() {
+  
+  if (millis()-startTime>timeOver){ //count until timeOver seconds and then detach the encoder
+    encoder.detach();  
+  }
+  delay(200);
+  Serial.println(encoder.getDistance());
 }
 ```
