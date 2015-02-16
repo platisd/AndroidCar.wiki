@@ -156,7 +156,7 @@ The constructor of an Odometer instance, representing programmatically an odomet
     }
 
 ### int attach(int odometerPin)
-Use this function in order to initialize the Odometer and define the _interrupt_ pin that it will be connected to. Don't forget that you can attach attach just _one_ odometer and that only on an *interrupt pin*. If the pin is not a valid, then the function will return `0` to indicate an error, otherwise if everything works as it returns `1`. Keep in mind that you do not necessarily have to do this during `setup()`.
+Always use this function in order to initialize the Odometer and define the _interrupt_ pin that it will be connected to. Don't forget that you can attach attach just _one_ odometer and that only on an *interrupt pin*. If the pin is not a valid, then the function will return `0` to indicate an error, otherwise if everything works as it returns `1`. Keep in mind that you do not necessarily have to do this during `setup()` and that that interrupt pin should not be used for other purposes as long the Odometer is attached.
 
 **Example**
 
@@ -170,4 +170,69 @@ Use this function in order to initialize the Odometer and define the _interrupt_
     }
     void loop(){
     /* your main loop code here to run repeatedly */
+    }
+
+### void begin()
+Initiate a measurement by the Odometer. Call this function _every_ time you want to start measuring the traveled distance of the Smartcar. Remember that you have to first `attach(int odometerPin)` the Odometer to a _valid_ interrupt pin before you start measuring. If the Odometer is not attached then this function will have no effect. Moreover, if _this_ function is omitted, then the measurement will begin from the last `attach(int odometerPin)`, so it is strongly suggested to use this function for clarity.
+
+**Example**
+
+    #include <Smartcar_sensors.h>
+
+    Odometer encoder;
+    const int encoderPin = 19; //digital pin 19 (interrupt 4 on arduino mega)
+
+    void setup(){
+        encoder.attach(encoderPin);
+        encoder.begin();
+    }
+    void loop(){
+    /* your main loop code here to run repeatedly */
+    }
+
+### unsigned int getDistance()
+Get the current traveled distance, in centimeters, since the beginning of the measurement. In other words *since the _last_* `begin()`. If `begin()` has been omitted, then you will get the distance since the last `attach(int encoderPin)`, however this is not suggested for clarity reasons. If the Odometer is not attached *or* has been attached to an invalid (non-interrupt) pin, then this function will keep returning `0`. The traveled distance has been empirically determined for the Smartcar platform and is set to 4 pulses per centimeter. If you are using a different set up, please adjust the value of the constant `PULSES_PER_CENTIMETER` in [Smartcar_sensors.h](https://github.com/platisd/smartcar_sensors/blob/master/Smartcar_sensors.h)
+
+**Example**
+
+    #include <Smartcar_sensors.h>
+
+    Odometer encoder;
+    const int encoderPin = 19; //digital pin 19 (interrupt 4 on arduino mega)
+
+    void setup(){
+        Serial.begin(9600);
+        encoder.attach(encoderPin);
+        encoder.begin(); // begin measurement HERE
+    }
+    void loop(){
+        int traveledDistance = encoder.getDistance(); //get distance traveled since begin() in setup()
+        Serial.println(traveledDistance); // print the traveled distance
+        delay(200); //run the above every 200 milliseconds
+    }
+
+### void detach()
+Use this function in order to detach an Odometer from its assigned (interrupt) pin. Call this method in order to free the odometer pin, so it's no longer used by the Odometer and can be possibly used for different purposes or different sensors. After detaching an Odometer, `getDistance()` will keep returning `0` and `begin()` will have no effect. If you want to reattach an odometer, just call the `attach(int encoderPin)` method again.
+
+
+**Example**
+
+    #include <Smartcar_sensors.h>
+
+    Odometer encoder;
+    const int encoderPin = 19; //digital pin 19 (interrupt 4 on arduino mega)
+
+    void setup(){
+        Serial.begin(9600);
+        encoder.attach(encoderPin);
+        encoder.begin(); // begin measurement HERE
+        delay(10000); //wait for 10 seconds (while the car is traveling)
+        int traveledDistance = encoder.getDistance(); //get distance traveled since begin()
+        Serial.println(traveledDistance); //print the traveled distance
+        encoder.detach();
+        delay(5000); //wait for 5 seconds (while the car keeps traveling)
+        traveledDistance = encoder.getDistance(); // traveledDistance = 0 !
+        Serial.println(traveledDistance); //will print 0
+    }
+    void loop(){
     }
