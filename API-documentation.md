@@ -113,4 +113,4 @@ Get the distance measured by the specific infra red sensor in centimeters. The m
 
 **Example**
 
-    frontIR.getDistance();
+    int frontDistance = frontIR.getDistance();
