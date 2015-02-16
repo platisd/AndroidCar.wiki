@@ -26,7 +26,7 @@ The above lines are strongly suggested to be written **every** time, if you want
 
 ## API components
 ### Sonar()
-The constructor of a Sonar instance, representing programmatically an ultra sound sensor that measures distance . You have to _instantiate_ a Sonar in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different pins.
+The constructor of a Sonar instance, representing programmatically an ultra sound sensor that measures distance. You have to _instantiate_ a Sonar in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different pins.
 
 **Example**
 
