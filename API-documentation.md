@@ -16,6 +16,8 @@ You can use as many infra red and ultra sound sensors your development platform 
     * [Sharp_IR()](#sharp_ir)
         * [void attach(int IR_pin)](#void-attachint-ir_pin)
         * [unsigned int getDistance()](#unsigned-int-getdistance-1)
+        * [unsigned int getMedianDistance()]()
+        * [unsigned int getMedianDistance(int iterations)](
 
 ## Dependencies
 In order to start using the Smartcar Sensors library in your Arduino sketch, you have to include the _Smartcar Sensor library. You can achieve that in the *standard C* way, by using the `#include` statements like this:
@@ -64,14 +66,14 @@ Get the distance measured by the specific ultra sound sensor in centimeters. The
     int rearDistance = rearSonar.getDistance();
 
 ### unsigned int getMedianDistance()
-Get the median distance of the last **5** measurements by the specific ultra sound sensor, in centimeters. The maximum distance that the ultra sound sensor can reliably measure in real life conditions is set to 150 centimeters. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error. Expect a delay, that is needed between the measurements, of approximately 150 milliseconds when using this method. This is a simple and handy filter for the ultra sound sensor measurements.
+Get the median distance of the last **5** measurements by the specific ultra sound sensor, in centimeters. The maximum distance that the ultra sound sensor can reliably measure in real life conditions is set to 150 centimeters. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error. Expect a delay, between the measurements, of approximately 150 milliseconds when using this method. This is a simple and handy filter for the ultra sound sensor measurements.
 
 **Example**
 
     int rearDistance = rearSonar.getMedianDistance(); //get the median of the last 5 measurements
 
 ### unsigned int getMedianDistance(int iterations)
-Get the median distance of the last `iterations` measurements by the specific ultra sound sensor, in centimeters. The maximum distance that the ultra sound sensor can reliably measure in real life conditions is set to 150 centimeters. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error. Expect a delay, that is needed between the measurements, of approximately 29 milliseconds _for every iteration_ when using this method. This is a simple, flexible and handy filter for the ultra sound sensor measurements.
+Get the median distance of the last `iterations` measurements by the specific ultra sound sensor, in centimeters. The maximum distance that the ultra sound sensor can reliably measure in real life conditions is set to 150 centimeters. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error. Expect a delay, between the measurements, of approximately 29 milliseconds _for every iteration_ when using this method. This is a simple, flexible and handy filter for the ultra sound sensor measurements.
 
 **Example**
 
@@ -114,3 +116,17 @@ Get the distance measured by the specific infra red sensor in centimeters. The m
 **Example**
 
     int frontDistance = frontIR.getDistance();
+
+### unsigned int getMedianDistance()
+Get the median distance of the last **5** measurements by the specific infra red sensor, in centimeters. The maximum distance that the infra red sensor can reliably measure in real life conditions is set to 80 centimeters, while minimum at 20 centimeters. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error. Expect a delay, needed between the measurements, of approximately 75 milliseconds when using this method. This is a simple and handy filter for the infra red sensor measurements.
+
+**Example**
+
+    int frontDistance = frontIR.getMedianDistance(); //get the median of the last 5 measurements
+
+### unsigned int getMedianDistance(int iterations)
+Get the median distance of the last `iterations` measurements by the specific infra red sensor, in centimeters. The maximum distance that the infra red sensor can reliably measure in real life conditions is set to 80 centimeters, while minimum at 20 centimeters. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error. Expect a delay, between the measurements, of approximately 15 milliseconds _for every iteration_ when using this method. This is a simple and handy filter for the infra red sensor measurements.
+
+**Example**
+
+    int frontDistance = frontIR.getMedianDistance(3); //get the median of the last 3 measurements
