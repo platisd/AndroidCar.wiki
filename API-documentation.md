@@ -21,7 +21,7 @@ You can use as many infra red and ultra sound sensors your development platform 
     * [Odometer()](#odometer)
         * [int attach(int odometerPin)](#int-attachint-odometerpin)
         * [void begin()](#void-begin)
-        * [unsigned int getDistance(#unsigned-int-getdistance-2)]()
+        * [unsigned int getDistance()]((#unsigned-int-getdistance-2)
         * [void detach()](#void-detach)
 
 ## Dependencies
