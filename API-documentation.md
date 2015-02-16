@@ -22,7 +22,7 @@ In order to start using the Smartcar Sensors library in your Arduino sketch, you
 
     #include <Smartcar_sensors.h>
 
-The above lines are strongly suggested to be written **every** time, if you want to use the Smartcar Sensors library.
+The above lines must be written **every** time, if you want to use the Smartcar Sensors library.
 
 ## API components
 ### Sonar()
