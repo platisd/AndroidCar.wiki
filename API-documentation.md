@@ -140,14 +140,14 @@ Get the median distance of the last `iterations` measurements by the specific in
 The constructor of an Odometer instance, representing programmatically an odometer (speed encoder) sensor that measures motor revolutions and thus an approximation of the traveled distance. You have to _instantiate_ an Odometer in order to be able to read its data. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
 
 **IMPORTANT**
-* Note that **you can only instantiate it once**. With limited _modifications_, the library can handle two (or more) encoders, if deemed necessary.
+* **You can only instantiate the odometer once**. With limited _modifications_, the library can handle two (or more) encoders, if necessary.
 * Connect the odometer data line **only** to _interrupt pins_! Find out which those are for your board [here](http://arduino.cc/en/Reference/attachInterrupt).
 
 **Example**
 
     #include <Smartcar_sensors.h>
 
-    Odometer encoder;
+    Odometer encoder; //instantiate the odometer
 
     void setup(){
     /* put your setup code here to run once */
