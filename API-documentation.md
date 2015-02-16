@@ -18,7 +18,7 @@ You can use as many infra red and ultra sound sensors your development platform 
         * [unsigned int getDistance()](#unsigned-int-getdistance-1)
 
 ## Dependencies
-In order to start using the Smartcar Sensors library in your Arduino sketch, you have to include the _Smartcar Sensor library. You can achieve that in the _standard C_ way, by using the `#include` statements like this:
+In order to start using the Smartcar Sensors library in your Arduino sketch, you have to include the _Smartcar Sensor library. You can achieve that in the *standard C* way, by using the `#include` statements like this:
 
     #include <Smartcar_sensors.h>
 
