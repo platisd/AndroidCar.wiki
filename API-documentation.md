@@ -109,7 +109,7 @@ Always use this function **first** in the `void setup()` in order to initialize 
     }
 
 ### unsigned int getDistance()
-Get the distance measured by the specific infra red sensor in centimeters. The maximum distance that the infra sound sensor can reliably measure in real life conditions is set to 80 centimeters. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error.
+Get the distance measured by the specific infra red sensor in centimeters. The maximum distance that the infra sound sensor can reliably measure in real life conditions is set to 80 centimeters, while minimum at 20 centimeters. If a distance is out of range (either too close or too far away) 0 will be returned instead, as an indication of an error.
 
 **Example**
 
