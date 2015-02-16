@@ -154,3 +154,20 @@ The constructor of an Odometer instance, representing programmatically an odomet
     void loop(){
     /* your main loop code here to run repeatedly */
     }
+
+### int attach(int odometerPin)
+Use this function in order to initialize the Odometer and define the _interrupt_ pin that it will be connected to. Don't forget that you can attach attach just _one_ odometer and that only on an *interrupt pin*. If the pin is not a valid, then the function will return `0` to indicate an error, otherwise if everything works as it returns `1`. Keep in mind that you do not necessarily have to do this during `setup()`.
+
+**Example**
+
+    #include <Smartcar_sensors.h>
+
+    Odometer encoder;
+    const int encoderPin = 19; //digital pin 19 (interrupt 4 on arduino mega)
+
+    void setup(){
+        encoder.attach(encoderPin);
+    }
+    void loop(){
+    /* your main loop code here to run repeatedly */
+    }
