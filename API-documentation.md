@@ -18,6 +18,11 @@ You can use as many infra red and ultra sound sensors your development platform 
         * [unsigned int getDistance()](#unsigned-int-getdistance-1)
         * [unsigned int getMedianDistance()](#unsigned-int-getmediandistance-1)
         * [unsigned int getMedianDistance(int iterations)](#unsigned-int-getmediandistanceint-iterations-1)
+    * [Odometer()](#odometer)
+        * [int attach(int odometerPin)]()
+        * [void begin()]()
+        * [unsigned int getDistance()]()
+        * [void detach()]()
 
 ## Dependencies
 In order to start using the Smartcar Sensors library in your Arduino sketch, you have to include the _Smartcar Sensor library. You can achieve that in the *standard C* way, by using the `#include` statements like this:
@@ -130,3 +135,22 @@ Get the median distance of the last `iterations` measurements by the specific in
 **Example**
 
     int frontDistance = frontIR.getMedianDistance(3); //get the median of the last 3 measurements
+
+### Odometer()
+The constructor of an Odometer instance, representing programmatically an odometer (speed encoder) sensor that measures motor revolutions and thus an approximation of the traveled distance. You have to _instantiate_ an Odometer in order to be able to read its data. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
+**IMPORTANT**
+* Note that **you can only instantiate it once**. With limited _modifications_, the library can handle two (or more) encoders, if deemed necessary.
+* Connect the odometer data line **only** to _interrupt pins_! Find out which those are for your board [here](http://arduino.cc/en/Reference/attachInterrupt).
+
+**Example**
+
+    #include <Smartcar_sensors.h>
+
+    Odometer encoder;
+
+    void setup(){
+    /* put your setup code here to run once */
+    }
+    void loop(){
+    /* your main loop code here to run repeatedly */
+    }
