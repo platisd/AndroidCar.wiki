@@ -13,8 +13,8 @@ You can use as many infra red and ultra sound sensors your development platform 
         * [unsigned int getDistance()](#unsigned-int-getdistance)
         * [unsigned int getMedianDistance()](#unsigned-int-getmediandistance)
         * [unsigned int getMedianDistance(int iterations)](#unsigned-int-getmediandistanceint-iterations)
-    * [Sharp_IR()]()
-        * [void attach(int IR_pin)](#sharp_ir)
+    * [Sharp_IR()](#sharp_ir)
+        * [void attach(int IR_pin)](#void-attachint-ir_pin)
         * [unsigned int getDistance()](#unsigned-int-getdistance-1)
 
 ## Dependencies
