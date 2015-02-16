@@ -55,7 +55,7 @@ void loop() {
 ```
 
 ###Odometer
-In this example, we measure the traveled distance for the first 20 seconds, defined in the `timeOver` variable. We begin by instantiating the Odometer, which we called `encoder`. Then, in the `setup()` function we attach it to the `encoderPin` and initiate a measurement with `begin()`. Additionally, we log down when that happened using `millis()`. Next, in the `loop()` we check if `timeOver` seconds have passed since and if so, we `detach()` the `encoder`. If everything goes as planned, we will be getting as printouts the traveled distance every 200 milliseconds for the first `timeOver` seconds, until the `encoder` is detached. After that, we keep getting `0` as the traveled distance.
+In this example, we want to measure the traveled distance for the first 20 seconds (or 20 thousand milliseconds), as defined in the `timeOver` variable. We begin by instantiating the Odometer, which we name `encoder`. Then, in the `setup()` function we attach it to the `encoderPin` and initiate a measurement with `begin()`. Additionally, we log down when that happened using `millis()`. Next, in the `loop()` we check if `timeOver` seconds have passed since and if so, we `detach()` the `encoder`. If everything goes as planned, we the traveled distance will be printed every 200 milliseconds for the first `timeOver` seconds, until the `encoder` is detached. After that, we will keep getting `0` as the traveled distance.
 
 ```arduino
 #include <Smartcar_sensors.h>
