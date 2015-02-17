@@ -5,6 +5,7 @@ Here some typical cases of the library usage will be demonstrated. Feel free to 
 * [Sonar](#sonar)
 * [Sharp_ir](#sharp_ir)
 * [Odometer](#odometer)
+* [Gyroscope](#Gyroscope)
 
 ###Sonar
 In this example, we collect data from _two_ different ultra sound sensors that operate simultaneously and display the results of their measurements in centimeters, via the Serial port.
@@ -82,5 +83,29 @@ void loop() {
   }
   delay(200);
   Serial.println(encoder.getDistance());
+}
+```
+
+###Gyroscope
+In this example we want to to measure the angular displacement every 100 milliseconds and print it through the Serial port. We start by instantiating the gyroscope in a variable called `gyro`. Then, in `setup()`, we initiate the serial port as well as the gyroscope with `gyro.attach()`. Next, we give it some time to get ready and begin the measurements with `begin()`. Finally, in the loop function we print out the angular displacement of that moment with `gyro.getAngularDisplacement()` every 100 milliseconds.
+
+```arduino
+
+#include <Smartcar_sensors.h>
+#include <Wire.h>
+
+Gyroscope gyro;
+
+void setup() {
+  Serial.begin(9600);
+  gyro.attach();
+  delay(1500);
+  Serial.println("Start measuring!");
+  gyro.begin();
+}
+
+void loop() {
+  Serial.println(gyro.getAngularDisplacement());
+  delay(100);
 }
 ```
