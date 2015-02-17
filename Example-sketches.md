@@ -94,18 +94,18 @@ In this example we want to to measure the angular displacement every 100 millise
 #include <Smartcar_sensors.h>
 #include <Wire.h>
 
-Gyroscope gyro;
+Gyroscope gyro; //instantiate the gyroscope
 
 void setup() {
   Serial.begin(9600);
-  gyro.attach();
-  delay(1500);
+  gyro.attach(); //initialize the gyroscope
+  delay(1500); //wait to make sure it's ready
   Serial.println("Start measuring!");
-  gyro.begin();
+  gyro.begin(); //start measuring NOW
 }
 
 void loop() {
-  Serial.println(gyro.getAngularDisplacement());
+  Serial.println(gyro.getAngularDisplacement()); //print angular displacement since last begin()
   delay(100);
 }
 ```
