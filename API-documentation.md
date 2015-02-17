@@ -23,6 +23,11 @@ You can use as many infra red and ultra sound sensors your development platform 
         * [void begin()](#void-begin)
         * [unsigned int getDistance()](#unsigned-int-getdistance-2)
         * [void detach()](#void-detach)
+    * [Gyroscope()](#gyroscope)
+        * [void attach()]()
+        * [void begin()]()
+        * [int getAngularDisplacement()]()
+        * [void stop()](#void-stop)
 
 ## Dependencies
 In order to start using the Smartcar Sensors library in your Arduino sketch, you have to include the _Smartcar Sensor library and the Wire library. You can achieve that in the *standard C* way, by using the `#include` statements like this:
@@ -224,7 +229,6 @@ Get the current traveled distance, in centimeters, since the beginning of the me
 ### void detach()
 Use this function in order to detach an Odometer from its assigned (interrupt) pin. Call this method in order to free the odometer pin, so it's no longer used by the Odometer and can be possibly used for different purposes or different sensors. After detaching an Odometer, `getDistance()` will keep returning `0` and `begin()` will have no effect. If you want to reattach an odometer, just call the `attach(int odometerPin)` method again.
 
-
 **Example**
 
     #include <Smartcar_sensors.h>
@@ -247,3 +251,29 @@ Use this function in order to detach an Odometer from its assigned (interrupt) p
     }
     void loop(){
     }
+
+### Gyroscope()
+The constructor of a Gyroscope instance, representing programmatically a gyroscope, a sensor that measures angular velocity in X,Y,Z axis and thus an approximation of angular displacement. To put it simply, you can use a gyroscope to determine how much you have rotated. You have to _instantiate_ an Gyroscope in order to be able to read its data. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
+
+**IMPORTANT**
+* **You can only instantiate the gyroscope once**.
+* Connect the gyroscope **only** only to SDA and SCL pins! Find out which those are for your board [here](http://arduino.cc/en/reference/wire).
+* This method is currently not 100% safe to use concurrently with other I2C devices (Wire library). There might be errors.
+* Always `stop()` after you are done with a measurement, to release resources and to be able to use other I2C devices safely.
+
+    #include <Smartcar_sensors.h>
+    #include <Wire.h>
+
+    Gyroscope gyro;
+
+    void setup() {
+    }
+
+    void loop() {
+    }
+
+### void attach()
+
+### void begin()
+### int getAngularDisplacement()
+### void stop()
