@@ -283,5 +283,64 @@ Always use this function in order to initialize the gyroscope and establish the 
     delay(1500); //wait for it to get ready
 
 ### void begin()
+Initiate a measurement by the Gyroscope. Call this function _every_ time you want to _start_ measuring the angular displacement (rotation) of the Smartcar. Remember that you *always* have to first `attach()` the Gyroscope before you start measuring. Generally you should avoid measuring angular displacement over long periods of time, due to errors accumulating in the result, so it is advised to `begin()` every time you want to initiate a measurement.  Moreover, keep in mind that you should avoid measuring angular displacement when using other I2C devices as errors might occur.
+
+**Example**
+
+    #include <Smartcar_sensors.h>
+    #include <Wire.h>
+
+    Gyroscope gyro;
+
+    void setup() {
+        gyro.attach(); //initializes the gyroscope
+        delay(1500); //wait for it to get ready
+        gyro.begin(); //start measuring angular displacement NOW
+    }
+
+    void loop() {
+    }
+
 ### int getAngularDisplacement()
+Get the current angular displacement, in degrees, since the beginning of the measurement. Negative values indicate counter clockwise rotation while positive clockwise. If you have different set up (orientation of gyroscope or different gyroscope model) you will have to adapt accordingly. This method will measure the angular displacement (rotation) since the last `begin()`. If `begin()` has been omitted, you will be receiving `0` as result, regardless of rotation. Keep in mind that the longer time has passed since the last `begin()` the less the accurate the results will be, due to error accumulation. Use `begin()` as often as you must in order to minimize the drift caused from errors.
+
+**Example**
+
+    #include <Smartcar_sensors.h>
+    #include <Wire.h>
+
+    Gyroscope gyro;
+
+    void setup() {
+        gyro.attach(); //initializes the gyroscope
+        delay(1500); //wait for it to get ready
+        gyro.begin(); //start measuring angular displacement NOW
+    }
+
+    void loop() {
+        Serial.println(gyro.getAngularDisplacement()); //print angular displacement since begin()
+        delay(100); //delay for 100ms
+    }
+
 ### void stop()
+Always use this method when you are done with a series of measurements, in order to free system resources and to be able to use other I2C devices safely. After you have used `stop()`, you need to use `begin()` in order to initiate a new measurement.
+
+**Example**
+
+    #include <Smartcar_sensors.h>
+    #include <Wire.h>
+
+    Gyroscope gyro;
+
+    void setup() {
+        gyro.attach(); //initializes the gyroscope
+        delay(1500); //wait for it to get ready
+        gyro.begin(); //start measuring angular displacement NOW
+    }
+
+    void loop() {
+        delay(1000);
+        Serial.println(gyro.getAngularDisplacement()); //print angular displacement since begin() after approximately 1 second
+        gyro.stop();
+        Serial.println(gyro.getAngularDisplacement()); //will print 0 as will the first print out on the next loop
+    }
