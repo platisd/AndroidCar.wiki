@@ -261,6 +261,8 @@ The constructor of a Gyroscope instance, representing programmatically a gyrosco
 * This method is currently not 100% safe to use concurrently with other I2C devices (Wire library). There might be errors.
 * Always `stop()` after you are done with a measurement, to release resources and to be able to use other I2C devices safely.
 
+**Example**
+
     #include <Smartcar_sensors.h>
     #include <Wire.h>
 
@@ -273,6 +275,12 @@ The constructor of a Gyroscope instance, representing programmatically a gyrosco
     }
 
 ### void attach()
+Always use this function in order to initialize the gyroscope and establish the connection to it. Don't forget that you can attach attach just _one_ gyroscope and that only on the appropriate pins. Keep in mind that you do not necessarily have to do this during `setup()`. Finally, it is advised that you give it some time to set up the connection and get ready, with a delay of around 1.5 seconds.
+
+**Example**
+
+    gyro.attach(); //initializes the gyroscope
+    delay(1500); //wait for it to get ready
 
 ### void begin()
 ### int getAngularDisplacement()
