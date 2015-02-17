@@ -24,9 +24,9 @@ You can use as many infra red and ultra sound sensors your development platform 
         * [unsigned int getDistance()](#unsigned-int-getdistance-2)
         * [void detach()](#void-detach)
     * [Gyroscope()](#gyroscope)
-        * [void attach()]()
-        * [void begin()]()
-        * [int getAngularDisplacement()]()
+        * [void attach()](#void-attach)
+        * [void begin()](#void-begin-1)
+        * [int getAngularDisplacement()](#int-getangulardisplacement)
         * [void stop()](#void-stop)
 
 ## Dependencies
