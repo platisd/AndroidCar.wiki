@@ -47,7 +47,7 @@ Sharp_IR frontIR; //instantiate the infra red sensor
 const int IR_pin = A5; //set the pin that the infra red sensor will be providing data to
 
 void setup() {
-  frontIR.attach(A5); //attach (initialize) the sensor at the appropriate pin
+  frontIR.attach(IR_pin); //attach (initialize) the sensor at the appropriate pin
   Serial.begin(9600); //start the serial
 }
 
