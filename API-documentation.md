@@ -25,9 +25,10 @@ You can use as many infra red and ultra sound sensors your development platform 
         * [void detach()](#void-detach)
 
 ## Dependencies
-In order to start using the Smartcar Sensors library in your Arduino sketch, you have to include the _Smartcar Sensor library. You can achieve that in the *standard C* way, by using the `#include` statements like this:
+In order to start using the Smartcar Sensors library in your Arduino sketch, you have to include the _Smartcar Sensor library and the Wire library. You can achieve that in the *standard C* way, by using the `#include` statements like this:
 
     #include <Smartcar_sensors.h>
+    #include <Wire.h>
 
 The above lines must be written **every** time, if you want to use the Smartcar Sensors library.
 
@@ -38,7 +39,8 @@ The constructor of a Sonar instance, representing programmatically an ultra soun
 **Example**
 
     #include <Smartcar_sensors.h>
-    
+    #include <Wire.h>
+
     Sonar rearSonar;
     
     void setup(){
@@ -54,6 +56,7 @@ Always use this function **first** in the `void setup()` in order to initialize 
 **Example**
     
     #include <Smartcar_sensors.h>
+    #include <Wire.h>
 
     Sonar rearSonar;
     const int TRIG_PIN = 38; //sensor's trig pin
@@ -90,6 +93,7 @@ The constructor of a Sharp_IR instance, representing programmatically an SHARP i
 **Example**
 
     #include <Smartcar_sensors.h>
+    #include <Wire.h>
 
     Sharp_IR frontIR;
     const int IR_pin = A5; //use analog pin 5 to receive infra red's data
@@ -107,6 +111,7 @@ Always use this function **first** in the `void setup()` in order to initialize 
 **Example**
 
     #include <Smartcar_sensors.h>
+    #include <Wire.h>
 
     Sharp_IR frontIR;
     const int IR_pin = A5; //set analog pin 5 to receive infra red's data
@@ -146,6 +151,7 @@ The constructor of an Odometer instance, representing programmatically an odomet
 **Example**
 
     #include <Smartcar_sensors.h>
+    #include <Wire.h>
 
     Odometer encoder; //instantiate the odometer
 
@@ -162,6 +168,7 @@ Always use this function in order to initialize the Odometer and define the _int
 **Example**
 
     #include <Smartcar_sensors.h>
+    #include <Wire.h>
 
     Odometer encoder;
     const int encoderPin = 19; //digital pin 19 (interrupt 4 on arduino mega)
@@ -179,6 +186,7 @@ Initiate a measurement by the Odometer. Call this function _every_ time you want
 **Example**
 
     #include <Smartcar_sensors.h>
+    #include <Wire.h>
 
     Odometer encoder;
     const int encoderPin = 19; //digital pin 19 (interrupt 4 on arduino mega)
@@ -197,6 +205,7 @@ Get the current traveled distance, in centimeters, since the beginning of the me
 **Example**
 
     #include <Smartcar_sensors.h>
+    #include <Wire.h>
 
     Odometer encoder;
     const int encoderPin = 19; //digital pin 19 (interrupt 4 on arduino mega)
@@ -219,6 +228,7 @@ Use this function in order to detach an Odometer from its assigned (interrupt) p
 **Example**
 
     #include <Smartcar_sensors.h>
+    #include <Wire.h>
 
     Odometer encoder;
     const int encoderPin = 19; //digital pin 19 (interrupt 4 on arduino mega)
