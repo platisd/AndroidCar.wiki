@@ -87,7 +87,7 @@ void loop() {
 ```
 
 ###Gyroscope
-In this example we want to to measure the angular displacement every 100 milliseconds and print it through the Serial port. We start by instantiating the gyroscope in a variable called `gyro`. Then, in `setup()`, we initiate the serial port as well as the gyroscope with `gyro.attach()`. Next, we give it some time to get ready and begin the measurements with `begin()`. Finally, in the loop function we print out the angular displacement of that moment with `gyro.getAngularDisplacement()` every 100 milliseconds.
+In this example we want to to measure the angular displacement every 100 milliseconds and print it through the Serial port. We start by instantiating the gyroscope in a variable called `gyro`. Then, in `setup()`, we initiate the serial port as well as the gyroscope with `gyro.attach()`. Next, we give it some time to get ready and begin the measurements with `gyro.begin()`. Finally, in the loop function we print out the angular displacement of that moment with `gyro.getAngularDisplacement()` every 100 milliseconds.
 
 ```arduino
 
