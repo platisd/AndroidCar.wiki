@@ -259,7 +259,7 @@ The constructor of a Gyroscope instance, representing programmatically a gyrosco
 * **You can only instantiate the gyroscope once**.
 * Connect the gyroscope **only** only to SDA and SCL pins! Find out which those are for your board [here](http://arduino.cc/en/reference/wire).
 * This method is currently not 100% safe to use concurrently with other I2C devices (Wire library). There might be errors.
-* Always `stop()` after you are done with a measurement, to release resources and to be able to use other I2C devices safely.
+* Always `stop()` after you are done with a series of measurements, to release resources and to be able to use other I2C devices safely.
 
 **Example**
 
