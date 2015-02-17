@@ -5,7 +5,7 @@ Here some typical cases of the library usage will be demonstrated. Feel free to 
 * [Sonar](#sonar)
 * [Sharp_ir](#sharp_ir)
 * [Odometer](#odometer)
-* [Gyroscope](#Gyroscope)
+* [Gyroscope](#gyroscope)
 
 ###Sonar
 In this example, we collect data from _two_ different ultra sound sensors that operate simultaneously and display the results of their measurements in centimeters, via the Serial port.
