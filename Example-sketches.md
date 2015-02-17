@@ -12,6 +12,7 @@ The sensors are instantiated before the `setup()` function, then inside the `set
 
 ```arduino
 #include <Smartcar_sensors.h>
+#include <Wire.h>
 
 Sonar frontSonar, backSonar; //initialize two ultra sound sensors
 const int FRONT_TRIG_PIN = 38; //sensor's trig pin
@@ -39,6 +40,7 @@ The sensor is instantiated before the `setup()` function, then inside the `setup
 
 ```arduino
 #include <Smartcar_sensors.h>
+#include <Wire.h>
 
 Sharp_IR frontIR; //instantiate the infra red sensor
 const int IR_pin = A5; //set the pin that the infra red sensor will be providing data to
@@ -59,6 +61,7 @@ In this example, we want to measure the traveled distance for the first 20 secon
 
 ```arduino
 #include <Smartcar_sensors.h>
+#include <Wire.h>
 
 Odometer encoder;
 unsigned long startTime;
