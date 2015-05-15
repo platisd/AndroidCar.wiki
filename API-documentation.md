@@ -48,7 +48,7 @@ You can use as many infra red and ultra sound sensors your development platform 
         * [int getLatestHeading()](#int-getlatestheading)
 
 ## Dependencies
-In order to start using the library in your Arduino sketch, you have to include the Autonomous-Car Arduino library, the Servo library and the Wire library. You can achieve that in the *standard C* way, by using the `#include` statements like this:
+In order to start using the library in your Arduino sketch, you have to include the Autonomous-Car Arduino library, the Servo library (for the ESC and the steering wheel Servo) and the Wire library (for the Gyroscope). You can achieve that in the *standard C* way, by using the `#include` statements like this:
 
 ```arduino
 #include <AndroidCar.h>
