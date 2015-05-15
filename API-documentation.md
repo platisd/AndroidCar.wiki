@@ -250,7 +250,7 @@ Odometer encoder;
 const int encoderPin = 19; //digital pin 19 (interrupt 4 on arduino mega)
 
 void setup(){
-Serial.begin(9600);
+    Serial.begin(9600);
     encoder.attach(encoderPin);
     encoder.begin(); // begin measurement HERE
 }
