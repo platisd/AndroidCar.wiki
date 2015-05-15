@@ -50,19 +50,19 @@ The above lines must be written **every** time, if you want to use the Autonomou
 The constructor of a Sonar instance, representing programmatically an ultra sound sensor that measures distance. You have to _instantiate_ a Sonar in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different pins.
 
 **Example**
+```arduino
+#include <Smartcar_sensors.h>
+#include <Wire.h>
 
-    #include <Smartcar_sensors.h>
-    #include <Wire.h>
-
-    Sonar rearSonar;
+Sonar rearSonar;
     
-    void setup(){
-    /* put your setup code here to run once */
-    }
-    void loop(){
-    /* your main loop code here to run repeatedly */
-    }
-
+void setup(){
+/* put your setup code here to run once */
+}
+void loop(){
+/* your main loop code here to run repeatedly */
+}
+```
 ### void attach(int triggerPin, int echoPin)
 Always use this function **first** in the `void setup()` in order to initialize the Sonar and define the pins that it will be connected to, namely the echo pin and the trigger pin. Don't forget that you can attach many sensors as long as they are on different pins.
 
