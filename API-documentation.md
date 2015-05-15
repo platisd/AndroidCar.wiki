@@ -12,6 +12,12 @@ You can use as many infra red and ultra sound sensors your development platform 
 ## Contents
 * [Dependencies](#dependencies)
 * [API Components](#api-components)
+    * [Car(unsigned short steeringWheelPin, unsigned short escPin)]
+        * [void begin()]
+        * [void setSpeed(int speed)]
+        * [void setSteeringWheel(int degrees)]
+        * [int getSpeed()]
+        * [int getAngle()]
     * [Sonar()](#sonar)
         * [void attach(int triggerPin, int echoPin)](#void-attachint-triggerpin-int-echopin)
         * [unsigned int getDistance()](#unsigned-int-getdistance)
