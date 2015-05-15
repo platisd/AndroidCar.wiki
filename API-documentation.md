@@ -147,7 +147,7 @@ car.setSteeringWheel(20); //20 degrees (usually) to the right
 ### int getSpeed()
 Returns the speed currently supplied to the ESC. If the user has previously supplied an out of range value in `setSpeed(int speed)` then `getSpeed()` will return the value that was actually written to the ESC.
 
-``arduino
+```arduino
 car.setSpeed(200);
 int currentSpeed = car.getSpeed(); //currentSpeed = 200
 car.setSpeed(-5550); //an invalid value
