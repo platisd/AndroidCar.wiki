@@ -147,15 +147,24 @@ car.setSteeringWheel(20); //20 degrees (usually) to the right
 ### int getSpeed()
 Returns the speed currently supplied to the ESC. If the user has previously supplied an out of range value in `setSpeed(int speed)` then `getSpeed()` will return the value that was actually written to the ESC.
 
+**Example**
 ```arduino
 car.setSpeed(200);
-int currentSpeed = car.getSpeed(); //currentSpeed = 200
+int currentSpeed = car.getSpeed(); //currentSpeed == 200
 car.setSpeed(-5550); //an invalid value
-currentSpeed = car.getSpeed(); //currentSpeed = -200 or whatever the minimum allowed speed is
+currentSpeed = car.getSpeed(); //currentSpeed == -200 or whatever the minimum allowed speed is
 ```
 
 ### int getAngle()
+Returns the speed currently supplied to the steering Servo motor. If the user has previously supplied an out of range value in `setSteeringWheel(int degrees)` then `getAngle()` will return the value that was actually written to the Servo motor.
 
+**Example**
+```arduino
+car.setSteeringWheel(-25);
+int currentAngle = car.getAngle(); //currentSpeed == -25
+car.setSteeringWheel(300); //an invalid value
+currentAngle = car.getAngle(); //currentSpeed == 25 or whatever the maximum allowed speed is
+```
 
 ### Sonar()
 The constructor of a Sonar instance, representing programmatically an ultra sound sensor that measures distance. You have to _instantiate_ a Sonar in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different pins.
