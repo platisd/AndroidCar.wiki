@@ -335,7 +335,7 @@ void loop(){
 ```
 
 ### void begin()
-Initiate a measurement by the Odometer. Call this function _every_ time you want to start measuring the traveled distance of the Smartcar. Remember that you have to first `attach(unsigned short odometerPin)` the Odometer to a _valid_ interrupt pin before you start measuring. If the Odometer is not attached then this function will have no effect. Moreover, if _this_ function is omitted, then the measurement will begin from the last `attach(unsigned short odometerPin)`, so it is strongly suggested to use this function for clarity.
+Initiate a measurement by the Odometer. Call this function _every_ time you want to start measuring the traveled distance of the Autonomous-car. Remember that you have to first `attach(unsigned short odometerPin)` the Odometer to a _valid_ interrupt pin before you start measuring. If the Odometer is not attached then this function will have no effect. Moreover, if _this_ function is omitted, then the measurement will begin from the last `attach(unsigned short odometerPin)`, so it is strongly suggested to use this function for clarity.
 
 **Example**
 
@@ -357,7 +357,7 @@ void loop(){
 ```
 
 ### unsigned int getDistance()
-Get the current traveled distance, in centimeters, since the beginning of the measurement. In other words *since the _last_* `begin()`. If `begin()` has been omitted, then you will get the distance since the last `attach(int odometerPin)`, however this is not suggested for clarity reasons. If the Odometer is not attached *or* has been attached to an invalid (non-interrupt) pin, then this function will keep returning `0`. The traveled distance has been empirically determined for the Smartcar platform and is set to 4 pulses per centimeter. If you are using a different set up, please adjust the `PulsesToCentimeters` macro in [Odometer.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Odometer.cpp)
+Get the current traveled distance, in centimeters, since the beginning of the measurement. In other words *since the _last_* `begin()`. If `begin()` has been omitted, then you will get the distance since the last `attach(int odometerPin)`, however this is not suggested for clarity reasons. If the Odometer is not attached *or* has been attached to an invalid (non-interrupt) pin, then this function will keep returning `0`. The traveled distance has been empirically determined for the Autonomous-car platform and is set to 0.5 pulses per centimeter. If you are using a different set up, please adjust the `PulsesToCentimeters` macro in [Odometer.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Odometer.cpp)
 
 **Example**
 
@@ -446,7 +446,7 @@ delay(1500); //wait for it to get ready
 ```
 
 ### void begin()
-Initiate a measurement by the Gyroscope. Call this function _every_ time you want to _start_ measuring the angular displacement (rotation) of the Smartcar. Remember that you *always* have to first `attach()` the Gyroscope before you start measuring. Generally you should avoid measuring angular displacement over long periods of time, due to errors accumulating in the result, so it is advised to `begin()` every time you want to initiate a measurement.
+Initiate a measurement by the Gyroscope. Call this function _every_ time you want to _start_ measuring the angular displacement (rotation) of the Autonomous-car. Remember that you *always* have to first `attach()` the Gyroscope before you start measuring. Generally you should avoid measuring angular displacement over long periods of time, due to errors accumulating in the result, so it is advised to `begin()` every time you want to initiate a measurement.
 
 **Example**
 
