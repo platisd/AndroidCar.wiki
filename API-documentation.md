@@ -586,7 +586,7 @@ void loop(){
 ```
 
 ### boolean available()
-Returns a [boolean](http://www.arduino.cc/en/Reference/BooleanVariables) depending on whether there is incoming data from the Razorboard. It is used the same way as the [standard](http://www.arduino.cc/en/Serial/Available) Arduino `Serial.available()`.
+Returns a [boolean](http://www.arduino.cc/en/Reference/BooleanVariables) depending on whether there is incoming data from the Razorboard. It is used the same way as the [standard](http://www.arduino.cc/en/Serial/Available) Arduino `Serial.available()`. It can be used in order to determine _fast_ whether there is an incoming String from the Razorboard.
 
 **Example**
 ```arduino
@@ -612,6 +612,23 @@ String lastRazorInput = razor.readLastLine(); //will return the latest incoming 
 ```
 
 ### int getHeading()
+Parses the _first_ incoming line found in the buffer in order to return the displacement from the North, in the Yaw axis. The output of this method ranges between -180 and 180, with 0 pointing to the North. If there is no incoming line, then `-1000` is returned, therefore it is safe to use without `available()`. Keep in mind that this is not necessarily the most recent heading detected by the Razorboard, but rather the first (oldest) one found in the Serial buffer.
 
+**Example**
+```arduino
+int heading = razor.getHeading();
+if (heading == -1000){
+//error, no input detected
+}
+```
 
 ### int getLatestHeading()
+Parses the _last_ incoming line found in the buffer in order to return the _current_ displacement from the North, in the Yaw axis. The output of this method ranges between -180 and 180, with 0 pointing to the North. If there is no incoming line, then `-1000` is returned, therefore it is safe to use without `available()`. This method will return the most recent heading measured by the Razorboard and disregard any previous readings, which can be useful in many occasions. If there is no incoming line, then `-1000` is returned, therefore it is safe to use without `available()`.
+
+**Example**
+```arduino
+int latestHeading = razor.getLatestHeading();
+if (latestHeading == -1000){
+//error, no input detected
+}
+```
