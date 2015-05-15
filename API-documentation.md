@@ -39,6 +39,13 @@ You can use as many infra red and ultra sound sensors your development platform 
         * [void update()](#void-update)
         * [int getAngularDisplacement()](#int-getangulardisplacement)
         * [void stop()](#void-stop)
+    * [Razorboard()]
+        * [void attach(HardwareSerial *razorSerial)]
+        * [boolean available()]
+        * [String readLine()]
+        * [String readLastLine()]
+        * [int getHeading()]
+        * [int getLatestHeading()]
 
 ## Dependencies
 In order to start using the library in your Arduino sketch, you have to include the Autonomous-Car Arduino library, the Servo library and the Wire library. You can achieve that in the *standard C* way, by using the `#include` statements like this:
@@ -448,3 +455,23 @@ void loop() {
     Serial.println(gyro.getAngularDisplacement()); //will print 0 as will the first print out on the next loop
 }
 ```
+
+### Razorboard()
+
+
+### void attach(HardwareSerial *razorSerial)
+
+
+### boolean available()
+
+
+### String readLine()
+
+
+### String readLastLine()
+
+
+### int getHeading()
+
+
+### int getLatestHeading()
