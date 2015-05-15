@@ -140,7 +140,6 @@ Sets the steering wheel angle, that will allow you to steer the car. The minimum
 
 **Example**
 ```arduino
-setSpeed(20);
 car.setSteeringWheel(-20); //20 degrees (usually) to the left
 car.setSteeringWheel(20); //20 degrees (usually) to the right
 ```
