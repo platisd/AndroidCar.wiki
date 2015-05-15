@@ -9,7 +9,6 @@ This wiki documents the Arduino library used on the autonomous car built by Team
 * [Example sketches]
 * [Hardware schematics]
 
-[Hardware schematics]
 [API documentation]:API-documentation
 [Example sketches]:Example-sketches
 [Hardware schematics]:Hardware-schematics
