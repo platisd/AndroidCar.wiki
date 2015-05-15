@@ -107,7 +107,7 @@ void loop(){
 ```
 
 ### void setSpeed(int speed)
-Set the speed that the motors will run. The variable `int speed`, is in reality how much you want to deviate from the "neutral" (immobilized) state, in microseconds. If for example the ESC's neutral state is at 1500 μsec then `setSpeed(-500)`, is interpreted usually as the maximum reverse speed, while `setSpeed(500)` is full speed forward speed. The maximum and minimum values of `int speed` are defined in the constants `MAX_FRONT_SPEED` and `MAX_BACK_SPEED`, which can be found in [AndroidCar/Car.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Car.cpp).
+Set the speed that the motors will run. The variable `int speed`, is in reality how much you want to deviate from the "neutral" (immobilized) state, in microseconds. If for example the ESC's neutral state is at 1500 μsec then `setSpeed(-500)`, is interpreted usually as the maximum reverse speed, while `setSpeed(500)` is full speed forward speed. The maximum and minimum values of `int speed` are defined in the constants `MAX_FRONT_SPEED` and `MAX_BACK_SPEED`, which can be found in [AndroidCar/Car.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Car.cpp). If an out of range value is supplied, either too large or too small, it will be constrained to the maximum and minimum allowed values respectively.
 
 
 **Example**
@@ -136,10 +136,23 @@ void loop(){
 ```
 
 ### void setSteeringWheel(int degrees)
+Sets the steering wheel angle, that will allow you to steer the car. The minimum and the maximum degrees that the steering wheel can deviate from the "middle" or "straight" position, are defined in `MAX_RIGHT_DEGREES` and `MAX_LEFT_DEGREES` at [AndroidCar/Car.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Car.cpp). Usually, the Servo motor's shaft is at its "middle" position at 0 degrees and can go from -90 to 90 degrees. Therefore, when `int degrees = 0` the steering wheel is at its "middle" position, as defined by the `STRAIGHT_WHEELS` in [AndroidCar/Car.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Car.cpp). 
 
+**Example**
+```arduino
+car.setSteeringWheel(-20); //20 degrees (usually) to the left
+car.setSteeringWheel(20); //20 degrees (usually) to the right
+```
 
 ### int getSpeed()
+Returns the speed currently supplied to the ESC. If the user has previously supplied an out of range value in `setSpeed(int speed)` then `getSpeed()` will return the value that was actually written to the ESC.
 
+``arduino
+car.setSpeed(200);
+int currentSpeed = car.getSpeed(); //currentSpeed = 200
+car.setSpeed(-5550); //an invalid value
+currentSpeed = car.getSpeed(); //currentSpeed = -200 or whatever the minimum allowed speed is
+```
 
 ### int getAngle()
 
