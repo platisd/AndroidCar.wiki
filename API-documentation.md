@@ -546,19 +546,70 @@ void loop() {
 ```
 
 ### Razorboard()
+The constructor of a Razorboard that programmatically represents the [Razor 9DOF IMU](https://www.sparkfun.com/products/10736) by Sparkfun. The Razorboard should be running the latest version of Attitude and Heading Reference System, found [here](https://github.com/ptrbrtz/razor-9dof-ahrs). The Razorboard is used to specify the displacement from the North as a compass in order to define how much the car's heading has changed. Due to the placement of the Razorboard on Team Pegasus' vehicle, API components to get the current Yaw have been devised, which can be very easily modified to get other axis as well. Additionally, the user can get direct access to the Razorboard's output. You have to _instantiate_ an Razorboard, in order to be able to read its data. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements.
 
+**Example**
+
+```arduino
+#include <AndroidCar.h>
+#include <Servo.h>
+#include <Wire.h>
+
+Razorboard razor;
+
+void setup(){
+/* put your setup code here to run once */
+}
+void loop(){
+/* your main loop code here to run repeatedly */
+}
+```
 
 ### void attach(HardwareSerial *razorSerial)
+Attach the Razorboard's output to a Serial port on your Arduino. RX from the Razorboard goes to the TX on the Arduino and vice versa. Note that you have to pass _the reference_ to the Serial port you want to utilize, not its value. This method could be very easily modified to accept SoftwareSerial connections instead. You should **always** do this in your `setup()` function, before reading data from the Razorboard.
 
+**Example**
+
+```arduino
+#include <AndroidCar.h>
+#include <Servo.h>
+#include <Wire.h>
+
+Razorboard razor;
+
+void setup(){
+  razor.attach(&Serial2); //attaching the Razorboard to the Serial2 port of Arduino Mega
+}
+void loop(){
+/* your main loop code here to run repeatedly */
+}
+```
 
 ### boolean available()
+Returns a [boolean](http://www.arduino.cc/en/Reference/BooleanVariables) depending on whether there is incoming data from the Razorboard. It is used the same way as the [standard](http://www.arduino.cc/en/Serial/Available) Arduino `Serial.available()`.
 
+**Example**
+```arduino
+if (razor.available()){
+//read razorboard's input
+}
+```
 
 ### String readLine()
+Returns a string with the first line that is in the incoming buffer, from the Razorboard. This method keeps reading from the buffer until a new line character (\n) is detected and returns everything until then, _without_ the new line character. Note that it will not return the most recent line supplied by the Razorboard, but the "oldest" one which can be found in the buffer. The `readLine()` method will return the first (oldest) line found in the buffer, if there is one, otherwise it will return the string `error`. Therefore it is safe to use without `available()`.
 
+**Example**
+```arduino
+String razorInput = razor.readLine(); //will return the first (oldest) incoming line from the buffer, if there is one
+```
 
 ### String readLastLine()
+Returns a string with the last (most recent) line that is currently in the incoming buffer, disregarding the previous ones. Works similarly to the `readLine()` with the difference that it will read the most recent incoming line coming from the Razorboard, disregarding the rest, which can be particularly useful in some occasions. This method will return `error` if nothing is incoming, therefore it is safe to use without `available()`.
 
+**Example**
+```arduino
+String lastRazorInput = razor.readLastLine(); //will return the latest incoming line from the buffer, if there is one
+```
 
 ### int getHeading()
 
