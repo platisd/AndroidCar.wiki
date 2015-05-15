@@ -52,6 +52,24 @@ In order to start using the library in your Arduino sketch, you have to include 
 The above lines must be written **every** time, if you want to use the Autonomous-Car Arduino library.
 
 ## API components
+### Car(unsigned short steeringWheelPin, unsigned short escPin)
+
+
+### void begin()
+
+
+### void setSpeed(int speed)
+
+
+### void setSteeringWheel(int degrees)
+
+
+### int getSpeed()
+
+
+### int getAngle()
+
+
 ### Sonar()
 The constructor of a Sonar instance, representing programmatically an ultra sound sensor that measures distance. You have to _instantiate_ a Sonar in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. Don't forget that you can instantiate many sensors, as long as they are on different pins.
 
