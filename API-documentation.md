@@ -1,7 +1,11 @@
 ## Introduction
 Here you can find the [Autonomous-Car Arduino Library](https://github.com/ylmzcaglar/AndroidCar/) API documentation that will allow you to control the Autonomous Car made by Team Pegasus and read data from various sensors on it. You can find the various accessible API components as well as usage examples. If you want to review how these components are used in a common sketch, please refer to the [Example sketches](Example-sketches) section. Currently, the library supports the following sensors:
+
 * The the **HC-SR04 & SRF05** ultra sound sensors that measures distance.
-* The **SHARP GP2Y0A02** infrared sensor  that measures distance.
+* The **SHARP GP2D120** infrared sensor  that measures distance.
+* The **L3G4200D** gyroscope, which returns angular displacement from an initial position.
+* A **wheel encoder**, which returns pulses that can be mapped to centimeters.
+* A **9 DOF IMU** ([Sparkfun Razor](https://www.sparkfun.com/products/10736)) that returns displacement in degrees from the North, as a compass.
 
 You can use as many infra red and ultra sound sensors your development platform allows. They should all be running independently from each other. Moreover, when using the Arduino IDE, the available API components will be color-coded after being typed, which should help you acclimatize yourself and review code faster.
 
@@ -28,14 +32,16 @@ You can use as many infra red and ultra sound sensors your development platform 
         * [void begin()](#void-begin-1)
         * [int getAngularDisplacement()](#int-getangulardisplacement)
         * [void stop()](#void-stop)
+        * [void update()](#void-update)
 
 ## Dependencies
-In order to start using the Smartcar Sensors library in your Arduino sketch, you have to include the _Smartcar Sensor library and the Wire library. You can achieve that in the *standard C* way, by using the `#include` statements like this:
+In order to start using the library in your Arduino sketch, you have to include the Autonomous-Car Arduino library, the Servo library and the Wire library. You can achieve that in the *standard C* way, by using the `#include` statements like this:
 
-    #include <Smartcar_sensors.h>
+    #include <AndroidCar.h>
+    #include <Servo.h>
     #include <Wire.h>
 
-The above lines must be written **every** time, if you want to use the Smartcar Sensors library.
+The above lines must be written **every** time, if you want to use the Autonomous-Car Arduino library.
 
 ## API components
 ### Sonar()
