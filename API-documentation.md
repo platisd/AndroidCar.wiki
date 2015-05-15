@@ -60,13 +60,80 @@ The above lines must be written **every** time, if you want to use the Autonomou
 
 ## API components
 ### Car(unsigned short steeringWheelPin, unsigned short escPin)
+The constructor of a Car instance. You have to _instantiate_ a Car in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. The constructor can **optionally** receive two arguments, specifying the (PWM) pins that the steering wheel Servo motor and the ESC will be attached to. If no arguments are supplied, then some default values (`DEFAULT_SERVO_PIN` and `DEFAULT_ESC_PIN` in [AndroidCar/Car.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Car.cpp)) will be applied instead. **Note:** It does not really matter if you use an `int` instead of `unsigned short`, as arguments, as long as you remember that pins are almost always a small natural number.
 
+**Example**
+```arduino
+#include <AndroidCar.h>
+#include <Servo.h>
+#include <Wire.h>
+
+const int SERVO_PIN = 4;
+const int ESC_PIN = 6;
+
+Car car(SERVO_PIN, ESC_PIN);
+//Car car(); //could have also be used like this if you want to use the default pins
+
+void setup(){
+  // put your setup code here, to run once:
+}
+
+void loop(){
+  // put your main code here, to run repeatedly:
+}
+```
 
 ### void begin()
+Always use this function **first** in the `void setup()` in order to initialize the car. This function initializes the ESC and the steering wheel Servo motor, therefore is crucial to the total functionality of the Autonomous-car.
 
+**Example**
+```arduino
+#include <AndroidCar.h>
+#include <Servo.h>
+#include <Wire.h>
+
+const int SERVO_PIN = 4;
+const int ESC_PIN = 6;
+
+Car car(SERVO_PIN, ESC_PIN);
+
+void setup(){
+  car.begin();
+}
+
+void loop(){
+  // put your main code here, to run repeatedly:
+}
+```
 
 ### void setSpeed(int speed)
+Set the speed that the motors will run. The variable `int speed`, is in reality how much you want to deviate from the "neutral" (immobilized) state, in microseconds. If for example the ESC's neutral state is at 1500 μsec then `setSpeed(-500)`, is interpreted usually as the maximum reverse speed, while `setSpeed(500)` is full speed forward speed. The maximum and minimum values of `int speed` are defined in the constants `MAX_FRONT_SPEED` and `MAX_BACK_SPEED`, which can be found in [AndroidCar/Car.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Car.cpp).
 
+
+**Example**
+```arduino
+#include <AndroidCar.h>
+#include <Servo.h>
+#include <Wire.h>
+
+const int SERVO_PIN = 4;
+const int ESC_PIN = 6;
+
+Car car(SERVO_PIN, ESC_PIN);
+
+void setup(){
+  car.begin();
+  car.setSpeed(0); //make sure you immobilize the car after you've started it
+  delay(1000); //wait for one second
+}
+
+void loop(){
+ car.setSpeed(200); //writes the value of 1500 μsec to the ESC
+ delay(1000);
+ car.setSpeed(-200); //writes the value of 1300 μsec to the ESC
+ delay(1000);
+}
+```
 
 ### void setSteeringWheel(int degrees)
 
