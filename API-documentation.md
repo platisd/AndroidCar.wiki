@@ -1,5 +1,5 @@
 ## Introduction
-Here you can find the [Smartcar Sensors](https://github.com/platisd/smartcar_sensors) API documentation that will allow you to use the Smartcar Sensor library in order to easily control and read data from various sensors on the Smartcar. You can find the various accessible API components as well as usage examples. If you want to review how these components are used in a common sketch, please refer to the [Example sketches](https://github.com/platisd/smartcar_sensors/wiki/Example-sketches) section. Currently, the library supports the following sensors:
+Here you can find the [Autonomous-Car Arduino Library](https://github.com/ylmzcaglar/AndroidCar/) API documentation that will allow you to control the Autonomous Car made by Team Pegasus and read data from various sensors on it. You can find the various accessible API components as well as usage examples. If you want to review how these components are used in a common sketch, please refer to the [Example sketches](Example-sketches) section. Currently, the library supports the following sensors:
 * The the **HC-SR04 & SRF05** ultra sound sensors that measures distance.
 * The **SHARP GP2Y0A02** infrared sensor  that measures distance.
 
