@@ -37,21 +37,21 @@ void handleInput() { //handle serial input if there is any
     switch (inChar) {
       case 'f':
         car.setSpeed(100); //start moving the wheels forward
-        car.setSteeringWheel(0); //straighten the steering wheel
+        car.setAngle(0); //straighten the steering wheel
         break;
       case 'b':
         car.setSpeed(-100); //start moving the wheels backward
-        car.setSteeringWheel(0); //straighten the steering wheel
+        car.setAngle(0); //straighten the steering wheel
         break;
       case 'l':
-        car.setSteeringWheel(-25); //put the steering wheel left
+        car.setAngle(-25); //put the steering wheel left
         break;
         case 'r':
-        car.setSteeringWheel(25); //put the steering wheel right
+        car.setAngle(25); //put the steering wheel right
         break;
       default:
         car.setSpeed(0); //stop the motors
-        car.setSteeringWheel(0); //straighten the steering wheel
+        car.setAngle(0); //straighten the steering wheel
         break;
     }
   }
