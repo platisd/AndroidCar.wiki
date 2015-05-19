@@ -95,6 +95,8 @@ In this example we want to to measure the angular displacement every 100 millise
 #include <Wire.h>
 
 Gyroscope gyro; //instantiate the gyroscope
+unsigned long prevTime = 0;
+const unsigned short INTERVAL = 100;
 
 void setup() {
   Serial.begin(9600);
@@ -105,7 +107,10 @@ void setup() {
 }
 
 void loop() {
-  Serial.println(gyro.getAngularDisplacement()); //print angular displacement since last begin()
-  delay(100);
+  gyro.update();
+  if (millis() - prevTime > interval){ //do this every INTERVAL
+    Serial.println(gyro.getAngularDisplacement()); //print angular displacement since last begin()
+    interval = millis();
+  }
 }
 ```
