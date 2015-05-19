@@ -1,5 +1,5 @@
 ## Introduction
-In this page you will find all the necessary resources and information that will enable you to start developing and working with the Smartcar sensors. The official [Arduino - Getting started](http://arduino.cc/en/Guide/HomePage) page is a portal that should solve all your questions regarding the installation of all software needed in order to get you going. Below, you can find some more targeted details, based on needs of the [Smartcar Sensors library](https://github.com/platisd/smartcar_sensors).
+In this page you will find all the necessary resources and information that will enable you to start developing and working with the Smartcar sensors. The official [Arduino - Getting started](http://arduino.cc/en/Guide/HomePage) page is a portal that should solve all your questions regarding the installation of all software needed in order to get you going. Below, you can find some more targeted details, based on needs of the [Smartcar Sensors library](https://github.com/ylmzcaglar/AndroidCar/).
 
 ##Contents
 * [Install Arduino IDE](#install-arduino-ide)
