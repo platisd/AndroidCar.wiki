@@ -8,7 +8,7 @@ Get started, by [installing](http://www.arduino.cc/en/guide/libraries) the Auton
 ## Contents
 
 * [API documentation]
-* Example sketches
+* [Example sketches]
 * Library documentation
 
 [API documentation]:API-documentation
