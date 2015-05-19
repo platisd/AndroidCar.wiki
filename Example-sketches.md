@@ -170,3 +170,42 @@ void loop() {
 ```
 
 ### Razorboard
+A typical use of the Razorboard, would be to get the latest yaw value. This can be used to determine how much the car has "turned" in degrees. In the following sketch, we will determine how much the user has rotated the Razorboard in the yaw axis, from the initial position, within 5 seconds.
+
+```arduino
+#include <AndroidCar.h>
+#include <Servo.h>
+#include <Wire.h>
+
+Razorboard razor;
+int initialHeading = 0;
+unsigned long measurementTime = 0;
+const unsigned short PRINT_OUT_TIME = 5000;
+boolean printed = false; //variable to make sure we'll print only once
+
+void setup() {
+  razor.attach(&Serial2); //attach the gyroscope to Serial2
+  Serial.begin(9600);
+  delay(2000); //wait for the razorboard to get initialized
+  Serial.println("Start measuring");
+  initialHeading = razor.getLatestHeading(); //get heading at the beginning of the measurement
+  if (initialHeading < 0) {
+    initialHeading += 360; //if the heading is negative, scale it into a positive
+  }
+
+}
+
+void loop() {
+  if (!printed && (millis() - measurementTime > PRINT_OUT_TIME)) { //if nothing's printed yet and it's after PRINT_OUT_TIME milliseconds
+    int currentHeading = razor.getLatestHeading(); //get the current heading
+    if (currentHeading < 0) {
+      currentHeading += 360; //scale it into a positive if it's negative
+    }
+    int diff = currentHeading - initialHeading; //get the two headings' difference
+    Serial.print("The difference in heading is: ");
+    Serial.print(abs(diff)); //print the absolute of the differnnce
+    Serial.println(" degrees");
+    printed = !printed; //declare that it's printed so you don't keep printing it
+  }
+}
+```
