@@ -15,7 +15,7 @@ You can use as many infra red and ultra sound sensors your development platform 
     * [Car(unsigned short steeringWheelPin, unsigned short escPin)](#carunsigned-short-steeringwheelpin-unsigned-short-escpin)
         * [void begin()](#void-begin)
         * [void setSpeed(int speed)](#void-setspeedint-speed)
-        * [void setSteeringWheel(int degrees)](#void-setsteeringwheelint-degrees)
+        * [void setAngle(int degrees)](#void-setangle-degrees)
         * [int getSpeed()](#int-getspeed)
         * [int getAngle()](#int-getangle)
     * [Sonar()](#sonar)
@@ -135,13 +135,13 @@ void loop(){
 }
 ```
 
-### void setSteeringWheel(int degrees)
+### void setAngle(int degrees)
 Sets the steering wheel angle, that will allow you to steer the car. The minimum and the maximum degrees that the steering wheel can deviate from the "middle" or "straight" position, are defined in `MAX_RIGHT_DEGREES` and `MAX_LEFT_DEGREES` at [AndroidCar/Car.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Car.cpp). Usually, the Servo motor's shaft is at its "middle" position at 0 degrees and can go from -90 to 90 degrees. Therefore, when `int degrees = 0` the steering wheel is at its "middle" position, as defined by the `STRAIGHT_WHEELS` in [AndroidCar/Car.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Car.cpp). 
 
 **Example**
 ```arduino
-car.setSteeringWheel(-20); //20 degrees (usually) to the left
-car.setSteeringWheel(20); //20 degrees (usually) to the right
+car.setAngle(-20); //20 degrees (usually) to the left
+car.setAngle(20); //20 degrees (usually) to the right
 ```
 
 ### int getSpeed()
@@ -156,13 +156,13 @@ currentSpeed = car.getSpeed(); //currentSpeed == -200 or whatever the minimum al
 ```
 
 ### int getAngle()
-Returns the speed currently supplied to the steering Servo motor. If the user has previously supplied an out of range value in `setSteeringWheel(int degrees)` then `getAngle()` will return the value that was actually written to the Servo motor.
+Returns the speed currently supplied to the steering Servo motor. If the user has previously supplied an out of range value in `setAngle(int degrees)` then `getAngle()` will return the value that was actually written to the Servo motor.
 
 **Example**
 ```arduino
-car.setSteeringWheel(-25);
+car.setAngle(-25);
 int currentAngle = car.getAngle(); //currentSpeed == -25
-car.setSteeringWheel(300); //an invalid value
+car.setAngle(300); //an invalid value
 currentAngle = car.getAngle(); //currentSpeed == 25 or whatever the maximum allowed speed is
 ```
 
