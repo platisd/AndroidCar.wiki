@@ -1,5 +1,5 @@
 ## Introduction
-Here some typical cases of the library usage will be demonstrated. Feel free to use and adjust them at your own will. These examples are also included in the [Smartcar Sensors library](https://github.com/platisd/smartcar_sensors), under the /examples folder.
+Here some typical cases of the library usage will be demonstrated. Feel free to use and adjust them at your own will. These examples are also included in the [Autonomous-car Arduino library](https://github.com/ylmzcaglar/AndroidCar), under the /examples folder.
 
 ## Examples
 * [Sonar](#sonar)
