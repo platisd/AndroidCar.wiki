@@ -12,7 +12,8 @@ In this example, we collect data from _two_ different ultra sound sensors that o
 The sensors are instantiated before the `setup()` function, then inside the `setup()` they are attached to their respective pins and finally in the `loop()` we collect their data every 100 milliseconds.
 
 ```arduino
-#include <Smartcar_sensors.h>
+#include <AndroidCar.h>
+#include <Servo.h>
 #include <Wire.h>
 
 Sonar frontSonar, backSonar; //initialize two ultra sound sensors
@@ -40,7 +41,8 @@ In this example, we collect data from an SHARP infra red sensor and display the 
 The sensor is instantiated before the `setup()` function, then inside the `setup()` it is attached to its respective _analog_ pin and finally in the `loop()` we collect its data every 100 milliseconds.
 
 ```arduino
-#include <Smartcar_sensors.h>
+#include <AndroidCar.h>
+#include <Servo.h>
 #include <Wire.h>
 
 Sharp_IR frontIR; //instantiate the infra red sensor
@@ -61,7 +63,8 @@ void loop() {
 In this example, we want to measure the traveled distance for the first 20 seconds (or 20 thousand milliseconds), as defined in the `timeOver` variable. We begin by instantiating the Odometer, which we name `encoder`. Then, in the `setup()` function we attach it to the `encoderPin` and initiate a measurement with `begin()`. Additionally, we log down when that happened using `millis()`. Next, in the `loop()` we check if `timeOver` seconds have passed since and if so, we `detach()` the `encoder`. If everything goes as planned, we the traveled distance will be printed every 200 milliseconds for the first `timeOver` seconds, until the `encoder` is detached. After that, we will keep getting `0` as the traveled distance.
 
 ```arduino
-#include <Smartcar_sensors.h>
+#include <AndroidCar.h>
+#include <Servo.h>
 #include <Wire.h>
 
 Odometer encoder;
@@ -90,8 +93,8 @@ void loop() {
 In this example we want to to measure the angular displacement every 100 milliseconds and print it through the Serial port. We start by instantiating the gyroscope in a variable called `gyro`. Then, in `setup()`, we initiate the serial port as well as the gyroscope with `gyro.attach()`. Next, we give it some time to get ready and begin the measurements with `gyro.begin()`. Finally, in the loop function we print out the angular displacement of that moment with `gyro.getAngularDisplacement()` every 100 milliseconds.
 
 ```arduino
-
-#include <Smartcar_sensors.h>
+#include <AndroidCar.h>
+#include <Servo.h>
 #include <Wire.h>
 
 Gyroscope gyro; //instantiate the gyroscope
