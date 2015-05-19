@@ -164,7 +164,7 @@ void loop() {
   gyro.update();
   if (millis() - prevTime > interval){ //do this every INTERVAL
     Serial.println(gyro.getAngularDisplacement()); //print angular displacement since last begin()
-    interval = millis();
+    prevTime = millis();
   }
 }
 ```
