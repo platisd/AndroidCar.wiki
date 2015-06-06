@@ -1,5 +1,5 @@
 ## Introduction
-Here you can find the [Autonomous-Car Arduino Library](https://github.com/ylmzcaglar/AndroidCar/) API documentation that will allow you to control the Autonomous Car made by Team Pegasus and read data from various sensors on it. You can find the various accessible API components as well as usage examples. If you want to review how these components are used in a common sketch, please refer to the [Example sketches](Example-sketches) section. Currently, the library supports the following sensors:
+Here you can find the [Autonomous-Car Arduino Library](https://github.com/platisd/AndroidCar/) API documentation that will allow you to control the Autonomous Car made by Team Pegasus and read data from various sensors on it. You can find the various accessible API components as well as usage examples. If you want to review how these components are used in a common sketch, please refer to the [Example sketches](Example-sketches) section. Currently, the library supports the following sensors:
 
 * The the **HC-SR04 & SRF05** ultra sound sensors that measures distance.
 * The **SHARP GP2D120** infrared sensor  that measures distance.
@@ -60,7 +60,7 @@ The above lines must be written **every** time, if you want to use the Autonomou
 
 ## API components
 ### Car(unsigned short steeringWheelPin, unsigned short escPin)
-The constructor of a Car instance. You have to _instantiate_ a Car in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. The constructor can **optionally** receive two arguments, specifying the (PWM) pins that the steering wheel Servo motor and the ESC will be attached to. If no arguments are supplied, then some default values (`DEFAULT_SERVO_PIN` and `DEFAULT_ESC_PIN` in [AndroidCar/Car.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Car.cpp)) will be applied instead. **Note:** It does not really matter if you use an `int` instead of `unsigned short`, as arguments, as long as you remember that pins are almost always a small natural number.
+The constructor of a Car instance. You have to _instantiate_ a Car in order to be able to control it. You should do this _before_ your `void setup()` function in order for the instance variable to be globally accessible in your sketch and after the include statements. The constructor can **optionally** receive two arguments, specifying the (PWM) pins that the steering wheel Servo motor and the ESC will be attached to. If no arguments are supplied, then some default values (`DEFAULT_SERVO_PIN` and `DEFAULT_ESC_PIN` in [AndroidCar/Car.cpp](https://github.com/platisd/AndroidCar/blob/master/Car.cpp)) will be applied instead. **Note:** It does not really matter if you use an `int` instead of `unsigned short`, as arguments, as long as you remember that pins are almost always a small natural number.
 
 **Example**
 ```arduino
@@ -107,7 +107,7 @@ void loop(){
 ```
 
 ### void setSpeed(int speed)
-Set the speed that the motors will run. The variable `int speed`, is in reality how much you want to deviate from the "neutral" (immobilized) state, in microseconds. If for example the ESC's neutral state is at 1500 μsec then `setSpeed(-500)`, is interpreted usually as the maximum reverse speed, while `setSpeed(500)` is full speed forward speed. The maximum and minimum values of `int speed` are defined in the constants `MAX_FRONT_SPEED` and `MAX_BACK_SPEED`, which can be found in [AndroidCar/Car.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Car.cpp). If an out of range value is supplied, either too large or too small, it will be constrained to the maximum and minimum allowed values respectively.
+Set the speed that the motors will run. The variable `int speed`, is in reality how much you want to deviate from the "neutral" (immobilized) state, in microseconds. If for example the ESC's neutral state is at 1500 μsec then `setSpeed(-500)`, is interpreted usually as the maximum reverse speed, while `setSpeed(500)` is full speed forward speed. The maximum and minimum values of `int speed` are defined in the constants `MAX_FRONT_SPEED` and `MAX_BACK_SPEED`, which can be found in [AndroidCar/Car.cpp](https://github.com/platisd/AndroidCar/blob/master/Car.cpp). If an out of range value is supplied, either too large or too small, it will be constrained to the maximum and minimum allowed values respectively.
 
 
 **Example**
@@ -136,7 +136,7 @@ void loop(){
 ```
 
 ### void setAngle(int degrees)
-Sets the steering wheel angle, that will allow you to steer the car. The minimum and the maximum degrees that the steering wheel can deviate from the "middle" or "straight" position, are defined in `MAX_RIGHT_DEGREES` and `MAX_LEFT_DEGREES` at [AndroidCar/Car.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Car.cpp). Usually, the Servo motor's shaft is at its "middle" position at 0 degrees and can go from -90 to 90 degrees. Therefore, when `int degrees = 0` the steering wheel is at its "middle" position, as defined by the `STRAIGHT_WHEELS` in [AndroidCar/Car.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Car.cpp). 
+Sets the steering wheel angle, that will allow you to steer the car. The minimum and the maximum degrees that the steering wheel can deviate from the "middle" or "straight" position, are defined in `MAX_RIGHT_DEGREES` and `MAX_LEFT_DEGREES` at [AndroidCar/Car.cpp](https://github.com/platisd/AndroidCar/blob/master/Car.cpp). Usually, the Servo motor's shaft is at its "middle" position at 0 degrees and can go from -90 to 90 degrees. Therefore, when `int degrees = 0` the steering wheel is at its "middle" position, as defined by the `STRAIGHT_WHEELS` in [AndroidCar/Car.cpp](https://github.com/platisd/AndroidCar/blob/master/Car.cpp). 
 
 **Example**
 ```arduino
@@ -357,7 +357,7 @@ void loop(){
 ```
 
 ### unsigned int getDistance()
-Get the current traveled distance, in centimeters, since the beginning of the measurement. In other words *since the _last_* `begin()`. If `begin()` has been omitted, then you will get the distance since the last `attach(int odometerPin)`, however this is not suggested for clarity reasons. If the Odometer is not attached *or* has been attached to an invalid (non-interrupt) pin, then this function will keep returning `0`. The traveled distance has been empirically determined for the Autonomous-car platform and is set to 0.5 pulses per centimeter. If you are using a different set up, please adjust the `PulsesToCentimeters` macro in [Odometer.cpp](https://github.com/ylmzcaglar/AndroidCar/blob/master/Odometer.cpp)
+Get the current traveled distance, in centimeters, since the beginning of the measurement. In other words *since the _last_* `begin()`. If `begin()` has been omitted, then you will get the distance since the last `attach(int odometerPin)`, however this is not suggested for clarity reasons. If the Odometer is not attached *or* has been attached to an invalid (non-interrupt) pin, then this function will keep returning `0`. The traveled distance has been empirically determined for the Autonomous-car platform and is set to 0.5 pulses per centimeter. If you are using a different set up, please adjust the `PulsesToCentimeters` macro in [Odometer.cpp](https://github.com/platisd/AndroidCar/blob/master/Odometer.cpp)
 
 **Example**
 
